@@ -1,0 +1,29 @@
+name: 動かないとき
+description: DM が届かない、画面が開かないなど
+title: "動かない："
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ここに書いた中身は、だれでも読めます。鍵、パスワード、コメントした方の名前や DM の文は消してから送ってください。
+        先に [届かないときの直し方](https://github.com/hiromu1126t-dotcom/comment-dm/blob/main/docs/2_届かないときの直し方.md) を見ると、すぐ直ることがあります。
+  - type: input
+    id: step
+    attributes:
+      label: どこで止まりましたか
+      description: つなぐ手順の番号か、画面の名前を書きます
+      placeholder: 例）22番
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きましたか
+      description: 画面に出ている文を、そのまま書きます
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 「つなぐ」の「確かめる」の結果
+      description: 「まだです」と出た所を書きます。ツールの画面が開かないときは「開かない」と書きます

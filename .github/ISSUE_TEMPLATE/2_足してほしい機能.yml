@@ -1,0 +1,15 @@
+name: 足してほしい機能
+description: こう使いたい、という希望
+title: "希望："
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: どんなときに使いたいですか
+      placeholder: 例）ライブのあと、見てくれた方にお礼の DM を送りたい
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: ツールに何をしてほしいですか

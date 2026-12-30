@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 届かないときの直し方
+    url: https://github.com/hiromu1126t-dotcom/comment-dm/blob/main/docs/2_届かないときの直し方.md
+    about: DM が届かないとき、画面が開かないときの見る所をまとめています

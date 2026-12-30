@@ -1,6 +1,25 @@
-# コメントからDM
+<h1 align="center">コメントからDM</h1>
 
-Instagram の投稿に「チェックリスト」とコメントした方へ、DM を自動で送り、プレゼントを届けるツールです。自分の Cloudflare に置いて使います。鍵も、コメントした方の記録も、自分の Cloudflare に入ります。
+<p align="center">
+  <strong>Instagram の投稿に「チェックリスト」とコメントした方へ、DM を自動で送り、プレゼントを届けるツールです。</strong><br>
+  自分の Cloudflare に置いて使います。
+</p>
+
+<p align="center">
+  <a href="#はじめ方">はじめ方</a>
+  ·
+  <a href="docs/1_つなぐ手順.md">つなぐ手順</a>
+  ·
+  <a href="docs/2_届かないときの直し方.md">届かないときの直し方</a>
+  ·
+  <a href="docs/3_守ること.md">守ること</a>
+  ·
+  <a href="#コネワンポストとの違い">コネワンポスト</a>
+</p>
+
+<p align="center">
+  <img src=".github/assets/tool.png" alt="自動返信を作る画面。反応する言葉、プレゼントの渡し方、フォローの案内を決めると、右側に届き方の見本が出る" width="760">
+</p>
 
 ## できること
 
@@ -47,6 +66,20 @@ https://github.com/hiromu1126t-dotcom/comment-dm/blob/main/docs/3_守ること.m
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/hiromu1126t-dotcom/comment-dm)
 
+## コネワンポストとの違い
+
+コネワンポスト（ConeOne Post）は、SNS の投稿、コメントと DM への返信、分析、広告を、1つの画面で動かすツールです。Meta のアプリ作りと Cloudflare の設置をせずに、ログインして SNS をつなぎます。
+
+| | コメントからDM（このツール） | コネワンポスト |
+|---|---|---|
+| 使える SNS | Instagram | Instagram、TikTok、YouTube、Facebook、Threads、X など |
+| できること | コメントへの自動 DM、投稿の予約 | 投稿の予約、コメントと DM への返信、分析、広告 |
+| はじめ方 | 自分で Meta のアプリを作り、Cloudflare に置く | ログインして SNS をつなぐ |
+| 記録の置き場所 | 自分の Cloudflare | コネワンポスト |
+| 新しい版への入れかえ | 自分で行う | コネワンポストが行う |
+
+Instagram だけで始める方は、このツールで足ります。ほかの SNS や広告もまとめて動かしたい方には、コネワンポストが合います。
+
 ## 守ること
 
 動かす前に、[守ること](docs/3_守ること.md) を読んでください。Instagram（Meta）の決まりから、このツールに関わるものをまとめています。特に、次の3つです。
@@ -55,9 +88,16 @@ https://github.com/hiromu1126t-dotcom/comment-dm/blob/main/docs/3_守ること.m
 - 有料の商品を、DM の中で直接売らない
 - 「停止」と言われたら、もう送らない
 
+## 鍵と記録の置き場所
+
+- 鍵（`IG_TOKEN`）とパスワードは、自分の Cloudflare に入ります。
+- コメントした方の記録も、自分の Cloudflare に入ります。最後の動きから90日で、自動で消えます。
+- Instagram とのやり取りには、Meta が公開している正式な窓口（API）を使います。
+- 安全に関わる問題を見つけたときは、[安全の問題の知らせ方](SECURITY.md) を見てください。
+
 ## 知っておくこと
 
-- 1分ごとに新しいコメントと返信を見に行くので、DM が届くまで1〜2分かかります。
+- 1分ごとに新しいコメントと返信を見に行くので、DM が届くまで1〜2分かかります。設置してから10分ほどは、自動の動きがまだ始まらないことがあります。
 - 1つのコメントに送れる最初の DM は1通で、コメントから7日以内です。続きの DM は、相手の返信から24時間以内に送ります。これは Instagram の決まりです。
 - フォローしていない相手への DM は、「リクエスト」に入ることがあります。
 - 「すべての投稿」を選ぶと、新しい25件の投稿を見ます。それより前の投稿は「投稿を選ぶ」で、新しい30件から選べます。
@@ -72,6 +112,8 @@ https://github.com/hiromu1126t-dotcom/comment-dm/blob/main/docs/3_守ること.m
 ## 作りを変えたい方へ
 
 `npm install` のあと `npm test` で、にせの Instagram を相手に全部の動きを確かめられます。Claude Code などに、このフォルダを開いて頼むこともできます。
+
+動かないときや、足してほしい機能があるときは、このページの上の「Issues」から知らせてください。
 
 このツールは Instagram に対応していますが、Meta が作ったり、すすめたりしているものではありません。
 
