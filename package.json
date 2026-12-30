@@ -1,0 +1,21 @@
+{
+  "name": "comment-dm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Instagram のコメントに DM で返すツール。自分の Cloudflare に置いて使います。",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/core.test.mjs && node test/flow.mjs && node test/flow2.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "IG_TOKEN": { "description": "Meta の画面で作った鍵（トークン）を貼ります。手順は docs/1_つなぐ手順.md にあります。" },
+      "ADMIN_PASSWORD": { "description": "このツールの画面を開くときのパスワード。自分で決めた12文字以上のものを入れます。" },
+      "DB": { "description": "コメントした方と、送った DM の記録を入れる場所です。名前はそのままで進めます。" },
+      "MEDIA": { "description": "予約した投稿の画像と動画を、投稿するまで置く場所です。名前はそのままで進めます。" }
+    }
+  }
+}

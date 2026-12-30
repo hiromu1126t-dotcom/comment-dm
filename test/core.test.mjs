@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { norm, matchRule, checkRule, checkPost, giftBody, firstBody, wish, checkOwner, explain } from '../src/core.js';
+const R = (o) => ({ id: 1, scope: 'all', media_ids: [], any_word: 0, keywords: ['チェックリスト'], ...o });
+const good = { name: 'a', keywords: ['ほしい'], ask: 1, first_text: 'a', follow_text: 'b', gift_text: 'c', gift_url: 'https://example.com/' };
+test('書き方の違いをそろえる', () => { assert.equal(norm('チェック リスト'), norm('ちぇっくりすと')); assert.equal(norm('ＡＢＣ'), 'abc'); assert.equal(norm('ﾁｪｯｸ'), norm('チェック')); });
+test('文の途中の言葉にも反応し、ほかの言葉には反応しない', () => { assert.ok(matchRule([R()], '9', '「ちぇっくりすと」ください！')); assert.equal(matchRule([R()], '9', 'すてきです'), null); assert.equal(matchRule([R({ keywords: [''] })], '9', 'あ'), null); });
+test('投稿を選んだ設定を先に使う', () => { const l = [R({ id: 1 }), R({ id: 2, scope: 'pick', media_ids: ['9'] })]; assert.equal(matchRule(l, '9', 'チェックリスト').id, 2); assert.equal(matchRule(l, '8', 'チェックリスト').id, 1); });
+test('設定の足りない所を伝える', () => { assert.deepEqual(checkRule(good).errors, []); assert.ok(checkRule({}).errors.length >= 3); assert.ok(checkRule({ ...good, gift_url: 'http://a.jp' }).errors.length); assert.ok(checkRule({ ...good, gift_url: 'javascript:alert(1)' }).errors.length); assert.ok(checkRule({ ...good, first_text: 'あ'.repeat(334) }).errors.length); assert.equal(checkRule({ ...good, first_text: 'あ'.repeat(270) }).errors.length, 0); });
+test('フォローは案内だけ。フォロー中の方には付けない', () => { const r = { follow_mode: 'guide', gift_text: 'a', follow_text: 'b' }; assert.equal(giftBody(r, 'u'), 'a\n\nu\n\nb'); assert.equal(giftBody(r, 'u', true), 'a\n\nu'); assert.equal(giftBody({ ...r, follow_mode: 'none' }, 'u'), 'a\n\nu'); assert.equal(checkRule({ ...good, follow_mode: 'check' }).rule.follow_mode, 'guide'); });
+test('最初の DM に、自動であることと止め方が付く', () => assert.match(firstBody('a'), /^a\n\n.*自動.*「停止」/));
+test('停止と再開の返信を読む', () => { for (const x of ['停止', '「停止」', '停止してください。', 'ストップ', 'STOP', 'もうDMを送らないでください', '配信停止お願いします', 'いりません']) assert.equal(wish(x), 'stop', x); for (const x of ['OK', 'ありがとうございます', '', 'なぜ投稿を止めたんですか', 'チェックリスト']) assert.equal(wish(x), '', x); assert.equal(wish('再開'), 'start'); });
+test('運営者の連絡先を確かめる', () => { assert.equal(checkOwner({ owner_name: 'a', owner_contact: 'a@example.com' }).errors.length, 0); assert.equal(checkOwner({ owner_name: 'a', owner_contact: 'https://example.com/contact' }).errors.length, 0); for (const c of ['', 'javascript:alert(1)', 'a@b', 'http://example.com']) assert.ok(checkOwner({ owner_name: 'a', owner_contact: c }).errors.length); });
+test('予約の足りない所を伝える', () => { assert.equal(checkPost({ kind: 'reel', files: ['a'], at: 2e12 }, 1e12).errors.length, 0); assert.ok(checkPost({ kind: 'reel', files: ['a'], at: 1 }, 1e12).errors.length); assert.ok(checkPost({ kind: 'carousel', files: ['a'], at: 2e12 }, 1e12).errors.length); });
+test('鍵のエラーを次にすることで伝える', () => assert.match(explain({ code: 190 }), /作り直し/));
